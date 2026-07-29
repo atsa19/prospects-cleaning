@@ -1,0 +1,15 @@
+id,first_name,last_name,email,phone,country,signup_date,amount,currency,source
+1,Julien,Marchand,julien.marchand@gmail.com,+33612345678,FR,15/03/2025,1200,EUR,meta_ads
+2,Sophie,Lemoine,sophie.lemoine@gmail.com,+33698765432,fr,2025-03-20,950,USD,webflow
+3,Julien, Marchand ,julien.marchand@gmail.com,,FR,15/03/2025,1200,EUR,meta_ads
+4,Amara,Diallo,amara.diallo@yahoo.fr,+33611223344,France,22 mars 2025,800,EUR,meta_ads
+5,Karim,Belkacem,k.belkacem@hotmail.com,,MA,2025-03-25,,EUR,webflow
+6,Lucie,Fabre,lucie.fabre@gmail.com,+33655443322,FR,28/03/2025,-150,EUR,meta_ads
+7,Thomas,Petit,thomas.petit@gmail.com,+33622334455,FR,2025-04-01,1500,EUR,meta_ads
+8,Nadia,El Amrani,nadia.elamrani@gmail.com,+212612345678,MA,04/04/2025,1100,MAD,webflow
+9,Thomas,Petit,thomas.petit@gmail.com,+33622334455,FR,01/04/2025,1500,EUR,meta_ads
+10,Elena,Popescu,elena.popescu@gmail.com,+40712345678,RO,2025-04-10,100000,EUR,meta_ads
+11,,Rousseau,claire.rousseau@gmail.com,+33633445566,FR,12/04/2025,900,EUR,webflow
+12,David,Cohen,david.cohen@gmail.com,+33644556677,FR,15/04/2025,1050,EUR,meta_ads
+13,Fatima,Zahra,fatima.zahra@outlook.com,+212677889900,ma,18/04/2025,,MAD,webflow
+14,David,Cohen,DAVID.COHEN@GMAIL.COM,+33644556677,FR,15/04/2025,1050,EUR,meta_ads
