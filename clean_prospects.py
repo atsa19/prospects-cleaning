@@ -89,3 +89,25 @@ for col in colonnes_texte:
         df[col] = df[col].str.strip()
 
 print(df[["first_name", "last_name"]].to_string())
+
+# ─── TRANSFORMATION 5 : Déduplication ───
+# On déduplique sur l'email — après normalisation en minuscules.
+# Stratégie : garder la ligne la plus complète (moins de NaN).
+# On trie par nombre de valeurs non-nulles décroissant,
+# puis on garde la première occurrence de chaque email.
+# Pourquoi pas juste keep="first" ? Parce que la première occurrence
+# n'est pas forcément la plus complète — ex: ligne 3 (Julien Marchand)
+# n'a pas de téléphone alors que ligne 1 en a un.
+
+nb_lignes_avant = len(df)
+
+df["_completude"] = df.notna().sum(axis=1)
+df = df.sort_values("_completude", ascending=False)
+df = df.drop_duplicates(subset=["email"], keep="first")
+df = df.drop(columns=["_completude"])
+df = df.sort_values("id").reset_index(drop=True)
+
+nb_lignes_apres = len(df)
+print(f"Doublons supprimés : {nb_lignes_avant - nb_lignes_apres}")
+print(f"Lignes restantes : {nb_lignes_apres}")
+print(df[["id", "first_name", "last_name", "email"]].to_string())
