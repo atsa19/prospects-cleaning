@@ -29,3 +29,53 @@ df["country"] = df["country"].str.strip().str.lower().map(
 )
 
 print(df["country"])
+
+# ─── TRANSFORMATION 3 : Standardisation des dates ───
+# Trois formats coexistent : DD/MM/YYYY, YYYY-MM-DD, "22 mars 2025"
+# On essaie plusieurs formats successivement pour couvrir tous les cas
+
+# Dictionnaire de traduction des mois français → anglais
+# Nécessaire car Python ne reconnaît pas les mois en français nativement
+mois_fr = {
+    "janvier": "January", "février": "February", "mars": "March",
+    "avril": "April", "mai": "May", "juin": "June",
+    "juillet": "July", "août": "August", "septembre": "September",
+    "octobre": "October", "novembre": "November", "décembre": "December"
+}
+
+def traduire_mois_fr(date_str):
+    """Traduit les mois français en anglais dans une chaîne de date."""
+    if isinstance(date_str, str):
+        for mois, traduction in mois_fr.items():
+            if mois in date_str.lower():
+                return date_str.lower().replace(mois, traduction)
+    return date_str
+
+def parser_date(date_str):
+    if pd.isna(date_str):
+        return None
+    # Traduire les mois français avant de parser
+    date_str = traduire_mois_fr(date_str)
+    formats = [
+        "%Y-%m-%d",      # 2025-03-20
+        "%d/%m/%Y",      # 15/03/2025
+        "%d %B %Y",      # 22 March 2025
+        "%d %b %Y",      # 22 Mar 2025
+    ]
+    for fmt in formats:
+        try:
+            return pd.to_datetime(date_str, format=fmt).strftime("%Y-%m-%d")
+        except:
+            continue
+    print(f"⚠️  Date non reconnue : {date_str}")
+    return None
+
+df["signup_date"] = df["signup_date"].apply(parser_date)
+
+# Vérifier les dates non converties
+dates_non_converties = df[df["signup_date"].isna()]
+if len(dates_non_converties) > 0:
+    print(f"⚠️  {len(dates_non_converties)} date(s) non convertie(s) à vérifier manuellement")
+    print(dates_non_converties[["email", "signup_date"]])
+
+print(df["signup_date"])
