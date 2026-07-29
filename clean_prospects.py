@@ -79,3 +79,13 @@ if len(dates_non_converties) > 0:
     print(dates_non_converties[["email", "signup_date"]])
 
 print(df["signup_date"])
+
+# ─── TRANSFORMATION 4 : Nettoyage des espaces parasites ───
+# La ligne 3 contient " Julien " et " Marchand " avec des espaces
+# avant et après. On nettoie toutes les colonnes texte.
+colonnes_texte = ["first_name", "last_name", "email", "country", "source"]
+for col in colonnes_texte:
+    if df[col].dtype == "object":
+        df[col] = df[col].str.strip()
+
+print(df[["first_name", "last_name"]].to_string())
