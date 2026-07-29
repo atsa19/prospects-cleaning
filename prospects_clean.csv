@@ -1,0 +1,12 @@
+id,first_name,last_name,email,phone,country,signup_date,amount,currency,source
+1,Julien,Marchand,julien.marchand@gmail.com,33612345678.0,FR,2025-03-15,1200.0,EUR,meta_ads
+2,Sophie,Lemoine,sophie.lemoine@gmail.com,33698765432.0,FR,2025-03-20,950.0,USD,webflow
+4,Amara,Diallo,amara.diallo@yahoo.fr,33611223344.0,FR,2025-03-22,800.0,EUR,meta_ads
+5,Karim,Belkacem,k.belkacem@hotmail.com,,MA,2025-03-25,,EUR,webflow
+6,Lucie,Fabre,lucie.fabre@gmail.com,33655443322.0,FR,2025-03-28,-150.0,EUR,meta_ads
+7,Thomas,Petit,thomas.petit@gmail.com,33622334455.0,FR,2025-04-01,1500.0,EUR,meta_ads
+8,Nadia,El Amrani,nadia.elamrani@gmail.com,212612345678.0,MA,2025-04-04,1100.0,MAD,webflow
+10,Elena,Popescu,elena.popescu@gmail.com,40712345678.0,RO,2025-04-10,100000.0,EUR,meta_ads
+11,,Rousseau,claire.rousseau@gmail.com,33633445566.0,FR,2025-04-12,900.0,EUR,webflow
+12,David,Cohen,david.cohen@gmail.com,33644556677.0,FR,2025-04-15,1050.0,EUR,meta_ads
+13,Fatima,Zahra,fatima.zahra@outlook.com,212677889900.0,MA,2025-04-18,,MAD,webflow

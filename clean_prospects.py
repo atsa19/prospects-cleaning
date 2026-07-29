@@ -186,3 +186,25 @@ for _, row in contacts_ma_eur.iterrows():
 print(f"\n{len(anomalies)} anomalie(s) identifiée(s) pour validation humaine")
 for a in anomalies:
     print(f"  → [{a['type_anomalie']}] {a['email']} — {a['action_recommandee']}")
+
+
+# ─── TRANSFORMATION 7 : Sauvegarde des fichiers de sortie ───
+# prospects_clean.csv → fichier nettoyé, prêt pour import CRM
+# anomalies_report.csv → rapport des anomalies à vérifier humainement
+# On ne supprime pas les lignes avec anomalies — elles sont dans
+# les deux fichiers. C'est à l'équipe de décider quoi faire.
+
+df.to_csv("prospects_clean.csv", index=False)
+print(f"\n✅ Fichier nettoyé sauvegardé : prospects_clean.csv ({len(df)} lignes)")
+
+if anomalies:
+    df_anomalies = pd.DataFrame(anomalies)
+    df_anomalies.to_csv("anomalies_report.csv", index=False)
+    print(f"✅ Rapport d'anomalies sauvegardé : anomalies_report.csv ({len(anomalies)} anomalies)")
+
+print(f"\n── Résumé ──────────────────────────────")
+print(f"Lignes initiales     : 14")
+print(f"Doublons supprimés   : 3")
+print(f"Lignes finales       : {len(df)}")
+print(f"Anomalies à vérifier : {len(anomalies)}")
+print(f"────────────────────────────────────────")

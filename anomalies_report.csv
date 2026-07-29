@@ -1,0 +1,7 @@
+id,email,type_anomalie,valeur,action_recommandee
+6,lucie.fabre@gmail.com,montant_negatif,-150.0,Vérifier si remboursement ou erreur de saisie
+5,k.belkacem@hotmail.com,montant_manquant,,Compléter le montant manuellement
+13,fatima.zahra@outlook.com,montant_manquant,,Compléter le montant manuellement
+10,elena.popescu@gmail.com,montant_aberrant,100000.0,Vérifier — dépasse le seuil de 5375 EUR (5x la médiane)
+11,claire.rousseau@gmail.com,prenom_manquant,,Compléter le prénom manuellement
+5,k.belkacem@hotmail.com,devise_a_verifier,EUR,Vérifier si paiement en EUR est correct pour ce contact marocain
