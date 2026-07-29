@@ -111,3 +111,78 @@ nb_lignes_apres = len(df)
 print(f"Doublons supprimés : {nb_lignes_avant - nb_lignes_apres}")
 print(f"Lignes restantes : {nb_lignes_apres}")
 print(df[["id", "first_name", "last_name", "email"]].to_string())
+
+# ─── TRANSFORMATION 6 : Identification des anomalies ───
+# On ne corrige pas ces anomalies — on les signale pour validation humaine.
+# Sur un CRM en production, on ne modifie jamais une donnée financière
+# ou manquante sans confirmation métier.
+anomalies = []
+
+# Montants négatifs
+montants_negatifs = df[df["amount"] < 0]
+for _, row in montants_negatifs.iterrows():
+    anomalies.append({
+        "id": row["id"],
+        "email": row["email"],
+        "type_anomalie": "montant_negatif",
+        "valeur": row["amount"],
+        "action_recommandee": "Vérifier si remboursement ou erreur de saisie"
+    })
+
+# Montants manquants
+montants_manquants = df[df["amount"].isna()]
+for _, row in montants_manquants.iterrows():
+    anomalies.append({
+        "id": row["id"],
+        "email": row["email"],
+        "type_anomalie": "montant_manquant",
+        "valeur": None,
+        "action_recommandee": "Compléter le montant manuellement"
+    })
+
+
+# Montants aberrants — au delà de 3 ecarts-types de la moyenne
+# On exclut les valeurs nulles et négatives pour calculer la moyenne
+montants_valides = df["amount"].dropna()
+montants_valides = montants_valides[montants_valides > 0]
+if len(montants_valides) > 0:
+    mediane = montants_valides.median()
+    # On utilise la médiane car plus robuste que la moyenne
+    # sur un petit dataset avec des valeurs très dispersées
+    # Seuil : 5x la médiane — choix arbitraire à ajuster avec l'équipe
+    seuil = mediane * 5
+    montants_aberrants = df[df["amount"] > seuil]
+    for _, row in montants_aberrants.iterrows():
+        anomalies.append({
+            "id": row["id"],
+            "email": row["email"],
+            "type_anomalie": "montant_aberrant",
+            "valeur": row["amount"],
+            "action_recommandee": f"Vérifier — dépasse le seuil de {seuil:.0f} EUR (5x la médiane)"
+        })
+
+# Prénoms manquants
+prenoms_manquants = df[df["first_name"].isna() | (df["first_name"] == "")]
+for _, row in prenoms_manquants.iterrows():
+    anomalies.append({
+        "id": row["id"],
+        "email": row["email"],
+        "type_anomalie": "prenom_manquant",
+        "valeur": None,
+        "action_recommandee": "Compléter le prénom manuellement"
+    })
+
+# Devises à vérifier — contact MA avec EUR
+contacts_ma_eur = df[(df["country"] == "MA") & (df["currency"] == "EUR")]
+for _, row in contacts_ma_eur.iterrows():
+    anomalies.append({
+        "id": row["id"],
+        "email": row["email"],
+        "type_anomalie": "devise_a_verifier",
+        "valeur": row["currency"],
+        "action_recommandee": "Vérifier si paiement en EUR est correct pour ce contact marocain"
+    })
+
+print(f"\n{len(anomalies)} anomalie(s) identifiée(s) pour validation humaine")
+for a in anomalies:
+    print(f"  → [{a['type_anomalie']}] {a['email']} — {a['action_recommandee']}")
