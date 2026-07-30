@@ -93,6 +93,37 @@ détecté comme aberrant.
 Ce que j'en retiens : les méthodes statistiques classiques ne fonctionnent
 pas toujours sur de petits datasets. Il faut adapter l'approche au contexte.
 
+### Problème 3 — Les numéros de téléphone perdaient le + et ajoutaient .0
+
+En vérifiant le fichier de sortie `prospects_clean.csv`, j'ai remarqué
+que `+33612345678` était devenu `33612345678.0`. Deux causes :
+- pandas lit automatiquement la colonne phone comme numérique quand elle
+  contient des valeurs manquantes — le `+` est interprété comme un signe
+  mathématique et `.0` est ajouté.
+
+Claude m'a expliqué la solution : forcer la lecture de la colonne phone
+en texte dès le chargement avec `dtype={"phone": str}`. Les cellules
+vides devenant "nan" en texte, j'ai ajouté un `.str.replace("nan", "")`
+pour les nettoyer.
+
+Ce que j'en retiens : toujours vérifier le fichier de sortie, pas
+seulement la console. Les erreurs de format ne se voient qu'en lisant
+le résultat final.
+
+### Problème 4 — Les montants avaient un .0 inutile
+
+Même cause que le téléphone — pandas convertit les colonnes numériques
+avec valeurs manquantes en float, ce qui ajoute `.0` sur tous les entiers.
+`1200` devenait `1200.0`.
+
+Claude m'a proposé d'utiliser `pd.Int64Dtype()` — un type entier nullable
+de pandas qui supporte les valeurs manquantes sans convertir en float.
+Une ligne avant la sauvegarde suffit : `df["amount"] = df["amount"].astype("Int64")`.
+
+Ce que j'en retiens : pandas gère les valeurs manquantes en forçant
+le type float par défaut. Il faut explicitement spécifier le type
+souhaité quand on veut préserver le format entier.
+
 ---
 
 ## Ce que j'ai choisi de ne pas corriger automatiquement
@@ -118,10 +149,12 @@ je propose, on valide ensemble, on applique de manière contrôlée.
 
 ## Structure des branches Git
 
+```
 main
-├── feature/analyse → analyse_anomalies.md
-└── feature/nettoyage → clean_prospects.py, prospects_clean.csv,
-anomalies_report.csv
+├── feature/analyse     → analyse_anomalies.md
+└── feature/nettoyage   → clean_prospects.py, prospects_clean.csv,
+                          anomalies_report.csv
+```
 
 ---
 
