@@ -3,7 +3,10 @@ import pandas as pd
 
 # Chargement du fichier source
 # On ne modifie jamais la source — on travaille sur une copie
-df = pd.read_csv("prospects.csv")
+df = pd.read_csv("prospects.csv", dtype={"phone": str})
+# Après le chargement du CSV, ajouter :
+df["phone"] = df["phone"].astype(str).str.replace(".0", "", regex=False)
+df["phone"] = df["phone"].str.replace("nan", "", regex=False)
 print(f"Fichier chargé : {len(df)} lignes")
 
 # ─── TRANSFORMATION 1 : Normalisation des emails ───
@@ -186,6 +189,8 @@ for _, row in contacts_ma_eur.iterrows():
 print(f"\n{len(anomalies)} anomalie(s) identifiée(s) pour validation humaine")
 for a in anomalies:
     print(f"  → [{a['type_anomalie']}] {a['email']} — {a['action_recommandee']}")
+
+df["amount"] = df["amount"].astype("Int64")
 
 
 # ─── TRANSFORMATION 7 : Sauvegarde des fichiers de sortie ───
